@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صوت مكة</title>
+<meta name="claude:search" content="موقع مشروع صوت مكة، سلسلة مقاطع قصيرة عن أصوات مكة المكرمة. يختار الزائر حلقة من شريط الملصقات فيظهر عنوانها وأمامه الفيديو، وموجة صوته الفعلية، ثم الحلقات المنشورة بتواريخها والقادمة وفريق العمل. تصميم ليلي بأشرطة صوتية ترسم أفق مكة. Sawt Makkah video series website.">
+<style>
+/* MF Sadu: الرفيع للأرقام الكبيرة، المتوسط للنصوص، العريض للعناوين والأسماء */
+@font-face{font-family:Sadu;font-weight:100;font-display:swap;src:url(fonts/mfsadu-thin.woff2) format('woff2');ascent-override:114%;descent-override:50%;line-gap-override:0%}
+@font-face{font-family:Sadu;font-weight:500;font-display:swap;src:url(fonts/mfsadu-medium.woff2) format('woff2');ascent-override:114%;descent-override:50%;line-gap-override:0%;size-adjust:119%}
+@font-face{font-family:Sadu;font-weight:600;font-display:swap;src:url(fonts/mfsadu-semibold.woff2) format('woff2');ascent-override:114%;descent-override:50%;line-gap-override:0%;size-adjust:119%}
+
+:root{--night:#06001f;--fire:#ff5b39;--sun:#ff9d5c;--soft:#d6d0ee}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--night);color:#fff;color-scheme:dark;font:500 17px/1.75 Sadu,Tahoma,sans-serif;overflow-x:clip}
+h2,h3{font-family:Sadu,Tahoma,sans-serif;font-weight:600;line-height:1.3;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,54px)}
+p{margin:0}img,svg{max-width:100%;display:block}ol{list-style:none;margin:0;padding:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(18px,4vw)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.bar{position:fixed;inset:0 0 auto;z-index:9;transition:background .3s}
+.bar .wrap{display:flex;align-items:center;gap:clamp(14px,2.6vw,36px);height:84px;transition:height .3s}
+.bar a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
+.bar a:hover{color:var(--sun)}
+.bar .home{width:0;opacity:0;overflow:hidden;visibility:hidden;margin-inline-end:calc(-1*clamp(14px,2.6vw,36px));transition:opacity .3s}
+.bar .home img{width:70px;max-width:none}
+.bar .am{height:64px;margin-inline-start:auto;transition:height .3s}
+.bar.on{background:#06001ff2}.bar.on .wrap{height:64px}.bar.on .am{height:48px}
+.bar.on .home{width:70px;opacity:1;visibility:visible;margin-inline-end:0}
+.hero{position:relative;height:clamp(640px,100vh,920px);overflow:hidden;background:linear-gradient(#06001f 0,#0d0436 38%,#2b0d56 66%,#7a1f4d 88%,#b53a3a)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.intro{position:relative;z-index:2;padding-top:clamp(108px,17vh,170px)}
+h1{margin:0}h1 img{width:clamp(220px,33vw,430px)}
+.intro p{max-width:23em;margin-top:20px;font-size:clamp(17px,1.6vw,21px);line-height:1.7}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:26px}
+.go{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 28px;background:var(--fire);color:var(--night);font-weight:600;font-size:18px;text-decoration:none;border-radius:99px}
+.go:hover{background:var(--sun)}
+.act a:last-child:not(.go){min-height:44px;display:flex;align-items:center;font-weight:600;text-underline-offset:7px;text-decoration-thickness:2px;text-decoration-color:var(--fire)}
+@media(max-width:999px){.hero{height:820px}.intro{padding-top:104px}}
+@media(max-width:420px){.bar{font-size:15px}.bar .am{height:56px}}
+</style>
+<header class="bar" id="bar"><div class="wrap">
+ <a class="home" href="#top" aria-label="أعلى الصفحة"><img src="logo.png" alt=""></a>
+ <a href="#episodes">الحلقات</a><a href="#season">المواعيد</a><a href="#team">الفريق</a>
+ <img class="am" src="amana.png" alt="أمانة العاصمة المقدسة">
+</div></header>
+<section class="hero" id="top">
+ <canvas id="sky" role="img" aria-label="أشرطة صوتية ترسم أفق مكة: الجبال والمآذن وبرج الساعة، وفوقها طيور السمامة"></canvas>
+ <div class="wrap intro">
+  <h1><img src="logo.png" alt="صوت مكة"></h1>
+  <p>سلسلة مقاطع قصيرة تعرّفك بمكة المكرمة من أصواتها: طيورها وحدائقها، وشوارعها وأمطارها، وأذان مساجدها.</p>
+  <div class="act"><a class="go" href="#episodes"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.6v14.8a1 1 0 0 0 1.5.9l12-7.4a1 1 0 0 0 0-1.8l-12-7.4A1 1 0 0 0 2 1.600z" fill="currentColor"/></svg>شاهد الحلقات</a><a href="#soon">الحلقات القادمة</a></div>
+ </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<main>
+<style>
+.stage{background:var(--c,#1b0b4a);transition:background .6s;padding-block:clamp(56px,7vw,104px) clamp(40px,5vw,72px)}
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,372px);gap:clamp(28px,7vw,110px);align-items:center}
+.show .n{font-weight:500;font-size:19px;color:var(--h,#ff9d5c)}
+.show h2{font-size:clamp(40px,7vw,94px);line-height:1.22;margin-top:6px}
+.show time{display:block;margin-top:clamp(14px,1.6vw,22px);font-size:19px}
+.wvb{position:relative;direction:ltr;margin-top:34px}.show .wave{width:100%;height:92px}
+.wvb input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.wvb:focus-within{outline:3px solid #fff;outline-offset:6px;border-radius:8px}.wvb:not(:has(:focus-visible)){outline:0}
+.play{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;border:0;background:var(--fire);color:var(--night);display:flex;align-items:center;justify-content:center;padding-left:6px;transition:transform .2s}
+.play:hover{transform:scale(1.08)}[hidden]{display:none!important}
+.rail small{font-size:14px;color:var(--h);margin-top:-10px}.rail span img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+.step{display:flex;gap:12px;margin-top:34px}
+.step button{display:flex;align-items:center;justify-content:center;min-width:52px;height:52px;padding:0 22px;border-radius:99px;border:2px solid #ffffff80;background:none;font-weight:600}
+.step button:hover{background:#fff;color:var(--night);border-color:#fff}
+.screen{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#000;box-shadow:0 40px 80px -20px #000000b0,0 0 0 1px #ffffff2e}
+.screen video{width:100%;height:100%;object-fit:cover;display:block}
+.screen>svg{width:100%;height:100%}
+.screen>img{position:absolute;top:22px;inset-inline-start:22px;width:84px}
+.screen p{position:absolute;bottom:22px;inset-inline:22px;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:99px;background:#06001fe0;font-weight:600}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;margin-top:clamp(40px,5vw,68px);padding:8px max(18px,4vw,calc((100vw - 1240px)/2 + 4vw)) 18px;scrollbar-width:thin;scrollbar-color:#ffffff70 transparent}
+.rail button{flex:0 0 138px;scroll-snap-align:center;padding:0;border:0;background:none;text-align:start;font-weight:500;line-height:1.45;font-size:16px;display:flex;flex-direction:column;gap:12px}
+.rail span{display:block;width:100%;border-radius:18px;overflow:hidden;outline:3px solid transparent;outline-offset:3px;transition:transform .25s}
+.rail button:hover span{transform:translateY(-4px)}
+.rail [aria-pressed=true] span{outline-color:#fff}
+@media(max-width:760px){.show{grid-template-columns:minmax(0,1fr);gap:22px}.wvb{margin-top:14px}.show .wave{height:54px}.show time{margin-top:12px}.step{margin-top:18px}.screen{width:min(100%,350px);margin-inline:auto}.rail button{flex-basis:112px;font-size:15px}}
+</style>
+<section class="stage" id="episodes" aria-label="الحلقات">
+ <div class="wrap show">
+  <div aria-live="polite"><span class="n" id="num"></span><h2 id="ttl"></h2><time id="dt"></time><div class="wvb"><div id="wv"></div><input type="range" id="seek" min="0" max="1000" value="0" aria-label="موضع التشغيل"></div>
+  <div class="step"><button id="prev" type="button">السابقة</button><button id="next" type="button">الحلقة التالية</button></div></div>
+  <div class="screen" id="screen"></div>
+ </div>
+ <div class="rail" id="rail" role="group" aria-label="اختر حلقة"></div>
+</section>
+
+<style>
+.season{background:var(--fire);color:var(--night);padding-block:clamp(56px,7vw,100px)}
+.season ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 20px;margin-top:22px}
+.season a{display:flex;flex-direction:column;height:100%;text-decoration:none;border-top:3px solid var(--night);padding:14px 0 20px}
+.season strong{font:100 clamp(56px,5.4vw,78px)/1.05 Sadu,Tahoma,sans-serif}
+.season time{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-weight:500}
+.season h3{font-size:19px;margin-top:10px}
+.season a:hover h3,.soon a:hover h3{text-decoration:underline;text-underline-offset:8px}
+.soon{padding-block:clamp(56px,7vw,100px) 0}
+.soon ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:30px}
+.soon a{display:block;text-decoration:none}
+.soon svg{width:100%;height:60px}
+.soon h3{font-size:clamp(22px,2.3vw,29px);margin-top:14px}
+@media(max-width:900px){.season ol{grid-template-columns:minmax(0,1fr)}.season a{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:0 14px;padding-block:12px}.season strong{font-size:52px}.season h3{margin:0;font-size:20px}.soon ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 20px}}
+</style>
+<section class="season" id="season"><div class="wrap"><h2>نُشر إلى الآن</h2><ol id="cal"></ol></div></section>
+<section class="soon wrap" id="soon"><h2>الحلقات القادمة</h2><ol id="later"></ol></section>
+
+<style>
+.team{padding-block:clamp(64px,8vw,120px);text-align:center}
+.team dl{margin:34px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:44px 24px}
+.team dl div{grid-column:span 2}.team .lead{grid-column:1/-1}.team .half{grid-column:span 3}
+.team dt{color:var(--sun);font-size:18px}
+.team dd{margin:2px 0 0;font:600 clamp(21px,2.6vw,32px)/1.4 Sadu,Tahoma,sans-serif}
+.team .lead dd{font-size:clamp(44px,7vw,88px)}
+footer{position:relative;background:linear-gradient(var(--night),#2b0d56 60%,#7a1f4d)}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:20px 34px}
+footer .wrap img:first-child{width:clamp(130px,17vw,200px)}footer .wrap img:last-child{height:clamp(84px,9vw,110px)}
+footer svg{width:100%;height:120px}
+@media(max-width:760px){.team dl{gap:32px 12px}.team dl div{grid-column:span 3}.team .lead,.team .solo{grid-column:1/-1!important}}
+</style>
+<section class="team wrap" id="team"><h2>فريق المشروع</h2>
+<dl>
+<div class="lead"><dt>مديرة المشروع</dt><dd>جنى الزهراني</dd></div>
+<div><dt>النشر والدعم</dt><dd>سلطان القرشي</dd></div>
+<div><dt>التصوير</dt><dd>أحمد الحربي</dd></div>
+<div><dt>صناعة الهوية</dt><dd>فاطمة الصبحي</dd></div>
+<div class="half"><dt>أفكار وابتكار</dt><dd>ثامر العتيبي</dd></div>
+<div class="half solo"><dt>تصوير وأفكار</dt><dd>أنس العمري</dd></div>
+</dl></section>
+</main>
+<footer><div class="wrap"><img src="logo.png" alt="صوت مكة"><img src="amana.png" alt="أمانة العاصمة المقدسة"></div><div id="end" aria-hidden="true"></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),S=Math.sin,A=Math.abs,Q=Math.sqrt;
+// ===== أدوات رسم الملصقات: كل شكل مبني من أشرطة صوتية =====
+const P=12,BW=7.4;
+const R=(x,y,w,h,f)=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w}" height="${Math.max(w,h).toFixed(1)}" rx="${w/2}" fill="${f}"/>`;
+const land=(f,fill)=>{let o='';for(let i=0;i<30;i++){const h=f((i+.5)/30,i)*640;if(h>0)o+=R(i*P+2.3,640-h,BW,h+20,fill)}return o};
+const disc=(cx,cy,r,fill)=>{let o='';for(let i=0;i<30;i++){const x=i*P+6-cx;if(A(x)<r){const h=Q(r*r-x*x);o+=R(i*P+2.3,cy-h,BW,2*h,fill)}}return o};
+const bird=(x,y,s,a,f='#fff')=>`<path transform="translate(${x} ${y}) rotate(${a}) scale(${s})" fill="${f}" d="M-62-22C-34-20-14-10 0 2 14-10 34-20 62-22 40-4 18 10 7 20L11 46 0 35-11 46-7 20C-18 10-40-4-62-22Z"/>`;
+const minaret=(i,h,f)=>R(i*P+2.3,640-h,BW,h+20,f)+[.62,.82].map(k=>`<rect x="${i*P-3}" y="${640-h*k}" width="18" height="6" rx="3" fill="${f}"/>`).join('');
+const man=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${f}"><circle cy="-58" r="17"/><path d="M-34 60V-4C-34-26-18-36 0-36S34-26 34-4V60Z"/></g>`;
+const L=(d,w,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const tw=[.62,.5,.49,.42,.33,.31,.24];
+// ===== الحلقات =====
+// لإضافة مقطع: ضع name.mp4 وname.jpg وname-s.jpg في videos ثم اكتب الاسم في video، وenv هي شدة الصوت الفعلية (72 قيمة)
+// الحلقة بلا d لم يُحدد موعدها بعد
+const eps=[
+{t:'طائر السمامة',d:'2026-11-14',video:'samama',c:'#2a1257',h:'#ffc78f',env:[5,6,6,6,7,8,8,9,9,9,9,10,10,8,5,7,40,69,51,84,65,62,58,59,65,61,92,68,55,43,71,75,100,95,88,79,73,74,69,68,51,54,89,69,80,73,61,79,43,62,85,49,83,59,47,56,41,40,36,37,36,34,36,39,33,31,24,25,23,24,23,22]},
+{t:'الحدائق',d:'2026-11-21',video:'hadaeq',c:'#0a3b22',h:'#b6e87f',env:[0,7,7,8,7,8,9,10,9,10,10,11,12,12,13,12,32,55,50,89,49,58,63,55,64,100,93,85,83,68,58,74,95,64,42,82,96,98,44,67,84,58,71,69,47,69,15,24,26,29,32,28,25,26,24,24,20,22,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+{t:'الشوارع',d:'2026-11-28',video:'shawari',c:'#53243a',h:'#ffc6a0',env:[9,13,13,13,24,30,34,41,42,59,56,57,64,69,61,53,54,52,52,58,58,53,48,49,60,63,58,64,75,75,77,78,73,57,62,48,56,51,56,99,99,96,97,100,93,33,38,34,34,41,43,42,42,44,68,68,69,74,73,77,72,64,27,0,0,0,0,0,0,0,0,0]},
+{t:'أعمال أمانة العاصمة المقدسة',d:'2026-12-05',video:'amal',c:'#43200c',h:'#ffb45e',env:[0,98,85,100,100,68,29,25,25,56,35,25,22,46,40,17,15,35,28,30,29,39,62,27,37,33,31,43,25,25,26,30,26,24,26,27,39,35,34,33,45,76,41,32,46,92,75,54,46,67,93,49,49,47,54,29,30,38,46,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+{t:'أمطار وشلالات',d:'2026-12-12',video:'amtar',c:'#57281d',h:'#ffc9ab',env:[0,47,41,48,62,57,60,63,66,64,47,40,37,43,38,34,44,48,53,56,43,43,46,46,49,66,70,65,64,62,51,54,34,31,35,50,52,58,55,58,85,98,86,91,100,97,88,87,90,94,64,65,62,65,74,65,74,69,77,90,86,72,74,63,76,69,78,75,76,63,88,82]},
+{t:'مكة تمشي',d:'2026-12-19',video:'tamshi',c:'#0d3a66',h:'#9fd8ff',env:[5,7,8,8,30,66,66,42,37,33,30,31,37,39,52,37,37,32,24,26,39,26,22,21,22,43,44,50,46,44,46,39,37,34,38,41,33,35,32,39,37,31,41,33,24,46,88,100,88,94,95,76,47,52,49,49,47,64,59,54,53,70,49,0,0,0,0,0,0,0,0,0]},
+{t:'أذان المساجد',d:'2026-12-26',video:'adhan',c:'#1f3a6b',h:'#ffd79a',env:[0,8,8,7,18,51,55,46,44,47,65,79,61,54,51,49,48,41,43,50,57,60,52,45,47,24,32,47,68,65,68,69,53,33,21,70,66,81,67,64,68,69,82,72,77,59,29,51,75,78,67,82,69,77,75,76,55,78,70,62,74,82,84,100,62,32,28,11,6,0,0,0]},
+{t:'حكاية الفجر',c:'#18215e',h:'#ffc2a8',w:x=>.06+.94*x*x*(.8+.2*S(x*40)),
+ sky:['#0b1147','#f0876b'],bar:['#ff9c7a','#5a1f5c'],art:g=>`<path d="M268 84a40 40 0 1 0 30 66 34 34 0 1 1-30-66z" fill="#fff"/><circle cx="90" cy="110" r="3.500" fill="#fff"/><circle cx="160" cy="180" r="2.500" fill="#fff"/><circle cx="60" cy="230" r="2.500" fill="#fff"/>`+disc(174,440,112,'#ffd9a0')+land(x=>.24+.12*S(x*5+.4)+.02*S(x*40),'#a5476a')+land(x=>.16+.1*S(x*6+3)+.02*S(x*33),g)+minaret(22,330,'#3a1650')+land(x=>.07+.02*S(x*25),'#2a0f45')},
+{t:'أحياء مكة',c:'#45182f',h:'#ffc27a',w:x=>.25+.65*A(S(Math.floor(x*11)*2.3)),
+ sky:['#1f0c3a','#b4532f'],bar:['#ffc98f','#e0562c'],art:g=>disc(270,130,40,'#ffe6c2')+land((x,i)=>.52-.13*A(Math.floor(i/5)-2)+.03*(Math.floor(i/5)%2),'#6d2743')+land((x,i)=>.36-.05*A(Math.floor((i+2)/4)-4)+.06*(Math.floor((i+2)/4)%2),'#a63f3a')+land((x,i)=>.15+.09*(Math.floor(i/6)%2),g)+[[74,350],[122,350],[170,310],[218,310],[266,352],[98,440],[146,470],[194,440],[242,462],[290,470],[50,470],[170,390],[218,390]].map(([x,y])=>`<rect x="${x}" y="${y}" width="17" height="25" rx="8" fill="#fff1c4"/>`).join('')},
+{t:'ضيوف الرحمن',c:'#4d3410',h:'#ffd98f',w:x=>.15+.85*S(x*3.14)*(.75+.25*S(x*50)),
+ sky:['#2b1a08','#c98f36'],bar:['#fff0cf','#d99a3d'],art:g=>disc(180,230,120,'#f3c265')+minaret(3,440,g)+minaret(26,440,g)+land(x=>.3+.02*S(x*30),'#7d5418')+[40,110,180,250,320].map(x=>man(x,470,.8,'#e8d3a8')).join('')+[2,76,150,224,298,366].map(x=>man(x,540,1,'#f7ead0')).join('')+[40,136,232,328].map(x=>man(x,626,1.3,'#fff')).join('')},
+{t:'الحياة في مكة',c:'#2a1470',h:'#ffa57d',w:x=>.45+.3*S(x*7)+.25*S(x*31),
+ sky:['#0c0638','#8b2f7a'],bar:['#ffffff','#ff5b39'],art:g=>disc(286,120,42,'#ffe0c8')+land(x=>.32+.1*S(x*5+4)+.02*S(x*37),'#4a1c78')+land((x,i)=>{const d=A(i-13);return d<7?tw[d]*1.18:.14+.09*A(S(i*1.3))},g)+`<circle cx="162" cy="300" r="25" fill="#0c0638" stroke="#fff" stroke-width="5"/>`+L('M162 286V300L171 306',5,'#fff')+minaret(23,300,g)+minaret(27,270,g)}];
+
+$('defs').innerHTML=eps.map((e,i)=>e.sky?`<linearGradient id="k${i}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${e.sky[0]}"/><stop offset="1" stop-color="${e.sky[1]}"/></linearGradient><linearGradient id="b${i}" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="620"><stop stop-color="${e.bar[0]}"/><stop offset="1" stop-color="${e.bar[1]}"/></linearGradient>`:'').join('');
+const poster=i=>`<svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="360" height="640" fill="url(#k${i})"/>${eps[i].art(`url(#b${i})`)}</svg>`;
+const wave=(f,n,W,H,c)=>{const s=W/n;let o='';for(let i=0;i<n;i++){const h=Math.max(s*.5,Math.min(1,Math.max(0,f((i+.5)/n)))*H);o+=`<rect x="${(i*s+s*.25).toFixed(1)}" y="${((H-h)/2).toFixed(1)}" width="${(s*.5).toFixed(1)}" height="${h.toFixed(1)}" rx="${(s*.25).toFixed(1)}" fill="${c}"/>`}return `<svg class="wave" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${o}</svg>`};
+
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=(s,o)=>new Intl.DateTimeFormat('ar-u-ca-gregory-nu-latn',o).format(day(s)).replace(/[\u200e\u200f]/g,'');
+const full={weekday:'long',day:'numeric',month:'long',year:'numeric'};
+const out=eps.filter(e=>e.d),later=eps.filter(e=>!e.d);
+
+// ===== مسرح العرض =====
+let cur=0,vid=null;
+const paint=()=>{if(!vid)return;const r=vid.duration?vid.currentTime/vid.duration:0,q=$('wv').querySelectorAll('rect');q.forEach((x,k)=>x.setAttribute('fill-opacity',(k+.5)/q.length<=r?1:.42));$('seek').value=Math.round(r*1000)};
+const tick=()=>{paint();if(vid&&!vid.paused)requestAnimationFrame(tick)};
+const show=(i,scroll)=>{if(vid)vid.pause();cur=(i+eps.length)%eps.length;const e=eps[cur],st=$('episodes').style;
+ st.setProperty('--c',e.c);st.setProperty('--h',e.h);
+ $('num').textContent=`الحلقة ${cur+1} من ${eps.length}`;$('ttl').textContent=e.t;
+ $('dt').textContent=e.d?fmt(e.d,full):'تُنشر قريباً';if(e.d)$('dt').dateTime=e.d;else $('dt').removeAttribute('datetime');
+ $('wv').innerHTML=wave(e.env?x=>e.env[Math.min(71,Math.floor(x*72))]/100:e.w,72,600,92,e.h);
+ $('seek').hidden=!e.video;
+ $('screen').innerHTML=e.video?`<video src="videos/${e.video}.mp4" poster="videos/${e.video}.jpg" playsinline preload="none" aria-label="${e.t}"></video><button type="button" class="play" aria-label="تشغيل ${e.t}"><svg width="34" height="38" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.600v14.800a1 1 0 0 0 1.500.9l12-7.400a1 1 0 0 0 0-1.800l-12-7.400A1 1 0 0 0 2 1.600z" fill="currentColor"/></svg></button>`:`${poster(cur)}<img src="logo.png" alt=""><p>${e.d?'المقطع يُضاف قريباً':'تُنشر قريباً'}</p>`;
+ vid=$('screen').querySelector('video');
+ if(vid){const b=$('screen').querySelector('.play'),go=()=>vid.play().catch(()=>{});
+  b.addEventListener('click',go);
+  vid.addEventListener('play',()=>{b.hidden=true;vid.controls=true;tick()});
+  vid.addEventListener('ended',()=>{vid.controls=false;b.hidden=false;vid.load();paint()});
+  vid.addEventListener('timeupdate',paint);paint()}
+ [...$('rail').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===cur));
+ if(scroll){const r=$('rail'),b=r.children[cur].getBoundingClientRect(),q=r.getBoundingClientRect();r.scrollBy({left:b.left+b.width/2-q.left-q.width/2,behavior:'smooth'})}};
+$('seek').addEventListener('input',e=>{if(!vid)return;const v=vid,r=e.target.value/1000,set=()=>{v.currentTime=r*v.duration};if(v.duration)set();else{v.addEventListener('loadedmetadata',set,{once:true});v.preload='metadata';v.play().catch(()=>{})}});
+$('rail').innerHTML=eps.map((e,i)=>`<button type="button"><span>${e.video?`<img src="videos/${e.video}-s.jpg" width="276" height="491" alt="">`:poster(i)}</span>${e.t}${e.d?'':'<small>قريباً</small>'}</button>`).join('');
+[...$('rail').children].forEach((b,i)=>b.addEventListener('click',()=>{show(i,true);if($('screen').getBoundingClientRect().top<0)$('episodes').scrollIntoView()}));
+$('prev').addEventListener('click',()=>show(cur-1,true));$('next').addEventListener('click',()=>show(cur+1,true));
+show(0);
+$('cal').innerHTML=out.map(e=>`<li><a href="#episodes"><time datetime="${e.d}"><strong>${day(e.d).getDate()}</strong>${fmt(e.d,{month:'long'})}</time><h3>${e.t}</h3></a></li>`).join('');
+$('later').innerHTML=later.map(e=>`<li><a href="#episodes">${wave(e.w,40,300,54,'#ff5b39')}<h3>${e.t}</h3></a></li>`).join('');
+[...$('cal').children,...$('later').children].forEach((l,i)=>l.addEventListener('click',()=>show(i,true)));
+$('end').innerHTML=wave(x=>.3+.3*S(x*11)*S(x*47)+.25*S(x*5),130,1300,120,'#ff5b39');
+const top=()=>$('bar').classList.toggle('on',scrollY>60);addEventListener('scroll',top,{passive:true});top();
+
+// ===== أفق مكة كموجة صوتية =====
+const c=$('sky'),g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');
+let W=0,H=0,st=10,px=-1e4,amp=0,on=true,raf=0;
+const tower=[1,.8,.79,.77,.76,.62,.55,.53,.5,.49,.41,.4,.38,.37];
+const swift=new Path2D('M-62-22C-34-20-14-10 0 2 14-10 34-20 62-22 40-4 18 10 7 20L11 46 0 35-11 46-7 20C-18 10-40-4-62-22Z');
+const draw=t=>{
+ g.clearRect(0,0,W,H);
+ const sm=W<1000,V=H*(sm?.405:.76),n=Math.ceil(W/st),tc=Math.round(n*(sm?.3:.25)),mins=(sm?[.62,.72,.88]:[.39,.43,.5,.54]).map(k=>Math.round(n*k));
+ const ridge=(f,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+20;x+=20)g.lineTo(x,H-V*f(x/W));g.lineTo(W+20,H);g.fill()};
+ g.fillStyle='#fff';for(let i=0;i<70;i++){g.globalAlpha=.25+.5*A(S(i*7.3+t/1600));g.beginPath();g.arc((i*197.3)%W,(i*83.7)%(H*.5),i%9?1:1.8,0,7);g.fill()}g.globalAlpha=1;
+ ridge(x=>.36+.1*S(x*5+4.2)+.04*S(x*13)+.012*S(x*51),'#3a1262');
+ ridge(x=>.25+.09*S(x*7+1)+.03*S(x*21)+.01*S(x*63),'#57194f');
+ const gr=g.createLinearGradient(0,H-V,0,H);gr.addColorStop(0,'#fff');gr.addColorStop(.36,'#ffe0cc');gr.addColorStop(.64,'#ff914d');gr.addColorStop(1,'#ff3b2b');g.fillStyle=gr;
+ for(let i=0;i<n;i++){const x=i/n,d=A(i-tc);let h=.13+.06*S(x*8+1)+.035*S(x*19)+.02*S(i*2.1);
+  if(d<14)h=tower[d]*.96;else if(mins.includes(i))h=.5;
+  const r=(i+.5)*st-px;h=h*(1+(d<14?.005:.06)*S(t/700+i*.55))+amp*.14*Math.exp(-(r*r)/9000)*S(t/90+i*1.3);
+  h=Math.max(.02,h)*V;g.beginPath();g.roundRect(i*st+st*.2,H-h,st*.6,h+20,st*.3);g.fill()}
+ for(const m of mins)for(const k of[.3,.41]){g.beginPath();g.roundRect(m*st-st*.4,H-V*k,st*1.8,st*.5,st*.25);g.fill()}
+ const cx=(tc+.5)*st,cy=H-V*.66,q=st*3.1;
+ g.fillStyle='#0d0436';g.beginPath();g.arc(cx,cy,q+st*.5,0,7);g.fill();
+ g.strokeStyle='#fff';g.lineWidth=st*.48;g.lineCap='round';g.beginPath();g.arc(cx,cy,q,0,7);g.stroke();
+ g.beginPath();g.moveTo(cx,cy-q*.6);g.lineTo(cx,cy);g.lineTo(cx+q*.42,cy+q*.22);g.stroke();
+ g.fillStyle='#fff';for(const[a,b,s,r]of sm?[[.54,.68,.34,-.2],[.66,.61,.24,.2],[.8,.68,.2,-.3],[.6,.74,.17,.1]]:[[.37,.3,.5,-.25],[.44,.2,.34,.2],[.33,.17,.26,-.4],[.48,.38,.28,.1],[.1,.36,.3,.3],[.06,.26,.2,-.1]]){g.save();g.translate(a*W+14*S(t/1900+a*20),b*H+9*S(t/1300+b*30));g.rotate(r);g.scale(s,s*(.86+.14*S(t/170+a*40)));g.fill(swift);g.restore()}
+ amp*=.97};
+const loop=t=>{draw(t);raf=on&&!still.matches?requestAnimationFrame(loop):0};
+const size=new ResizeObserver(()=>{const r=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;st=W<1000?6:9;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0);draw(0)});size.observe(c);
+const seen=new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!raf&&!still.matches)raf=requestAnimationFrame(loop)});seen.observe(c);
+for(const k of['pointermove','pointerdown'])$('top').addEventListener(k,e=>{px=e.clientX;amp=1});
+}
+</script></body></html>
